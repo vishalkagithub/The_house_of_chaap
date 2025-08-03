@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% load static %}
+
+
+
+{% block childpage %}
+
+<div class="container">
+
+<div class="row heading text-center my-3">
+    <div class="col-sm-5 mx-auto">
+    <p class="fs-2 p-0 m-0">About <b class="txt-colororange">Us </b></p>
+        <i>The House of Chaap:<b>"Crafted with Fire, Served with Love"</b></i>
+    </div>
+</div>
+    <hr/>
+    <!--start about us-->
+    <div class="row my-4">
+        <div class="col-sm-6">
+            <img src="{% static 'images/slider/a1.jpg' %}" class="img-fluid" style="width: 900px; height: 250px;"/>
+        </div>
+        <div class="col-sm-6 px-2 py-1 text-justify">
+            Welcome to The House of Chaap — where every bite tells a story of flavor, passion, and tradition.
+Specializing in rich, mouthwatering chaap dishes inspired by North Indian street food and elevated with gourmet flair,
+            our house is your home for unforgettable food experiences. Whether you’re a vegetarian, spice lover,
+            or a chaap connoisseur, you’ll find a dish crafted just for you.<br>
+            At The House of Chaap, flavor isn't just an ingredient — it’s our signature.
+            We serve up bold, sizzling chaap creations straight from the grill, drenched in spices, smoke,
+            and love. From creamy Afghani chaap to fiery Tandoori and tangy Achari,
+            every plate is an explosion of taste you’ll crave again and again.
+        </div>
+    </div>
+    <div class="row my-4">
+        <div class="col-sm-6 px-2 py-1 text-justify">
+            Feel at home at The House of Chaap — your go-to spot for soulful, satisfying vegetarian fare.
+            Crafted with fresh ingredients and traditional recipes, our dishes bring the comfort
+            of homestyle cooking with the excitement of street-side flavor. Come hungry, leave happy.<br>
+            Where classic taste meets modern cravings — welcome to The House of Chaap.
+            We’re not just serving food, we’re serving vibes. With a curated menu of chaap specialties,
+            fusion platters, and chef-made sauces,
+            our restaurant is the ultimate hangout for foodies who love flavor with flair.
+            Elevate your palate at The House of Chaap — a fine blend of tradition and taste.
+            Each dish is crafted with care, marinated in age-old spices, and grilled to perfection. Perfect
+            for those who expect more than just a meal — they expect an experience.
+        </div>
+        <div class="col-sm-6">
+            <img src="{% static 'images/slider/a2.jpg' %}" class="img-fluid" style="width: 1300px; height: 280px;"/>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

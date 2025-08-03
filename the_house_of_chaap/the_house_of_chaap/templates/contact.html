@@ -1,0 +1,101 @@
+{% extends 'base.html' %}
+{% load static %}
+
+
+
+{% block childpage %}
+<style>
+    .form-control{
+    height:50px;
+
+    }
+
+    .icon:hover{
+    transform:rotate(360deg);
+    transition:all .8s;
+    }
+
+</style>
+<div class="row heading text-center my-3">
+    <div class="col-sm-5 mx-auto">
+    <p class="fs-2 p-0 m-0">Contact <b class="txt-colororange">Us <i class="fas fa-headset"></i></b></p>
+        <i>Have Questions? We’re Just a Message Away!</i>
+    </div>
+</div>
+<!--start contact us-->
+<div class="row ">
+    <div class="col-sm-10 mx-auto">
+        <div class="row ">
+            <div class="col-sm-6  bg-light shadow-lg rounded ">
+                <div class="row ">
+                    <div class="col-sm-4 mx-auto text-center fs-3 pt-5">
+                        Contact <b class="txt-colororange">Info</b><hr/>
+                    </div>
+                </div>
+
+                <div class="row ">
+                    <div class="col-sm-7  mx-auto text-center fs-4 pt-3">
+                     <i class="fa-solid fa-house pe-1 txt-colororange icon"></i> Office <b>Address</b>
+                     <p class="pt-2 fs-5">
+                        Bunglow No. 25
+                        Meadows Green, casa Rio Road,
+                         Dombivli East,Thane,
+                         Maharashtra.
+
+                        </p>
+                    </div>
+                </div>
+                 <div class="row ">
+                    <div class="col-sm-7  mx-auto text-center fs-4 pt-3">
+                   <i class="fa-solid fa-phone pe-1 txt-colororange icon"></i> Call <b>Us</b>
+                     <p class="pt-2 fs-5">
+                      +91-8591250224 <br>
+                       +91-9004946702
+
+                        </p>
+                    </div>
+                </div>
+                 <div class="row ">
+                    <div class="col-sm-7  mx-auto text-center fs-4 pt-3">
+                   <i class="fa-solid fa-envelope pe-1 txt-colororange icon"></i> Mail <b>Us</b>
+                     <p class="pt-2 fs-5">
+                      soyoshermanos@gmail.com <br/>
+
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-6  p-4 ">
+                <!--form design-->
+                <form autocomplete="off" method="post">
+                    {% csrf_token %}
+                    Name<br/>
+                    <input name="name" class="form-control shadow-lg mb-2 bg-body-tertiary rounded-0" type="text" required placeholder="Enter your Name...."/>
+                    Email<br/>
+                    <input name="email" class="form-control shadow-lg mb-2 bg-body-tertiary rounded-0" type="email" required placeholder="Enter your Email...."/>
+                    Mobile<br/>
+                    <input name="mobile" class="form-control shadow-lg mb-2 bg-body-tertiary rounded-0" type="number" required placeholder="Enter your Number...."/>
+                    Subject<br/>
+                    <input name="subject" class="form-control shadow-lg mb-2 bg-body-tertiary rounded-0" type="text" required placeholder="Enter your Subject...."/>
+                    Message<br/>
+                <textarea name="msg" class="form-control shadow-lg  bg-body-tertiary rounded-0" placeholder="Enter your Message...." style="min-height:90px;"></textarea><br/>
+                    <input type="submit" value="save" class="form-control shadow-lg  w-25 mx-auto rounded    bg-warning"/>
+                </form>
+                <!--end form design-->
+            </div>
+        </div>
+    </div>
+</div>
+<!--end contact us-->
+<div class="row heading text-center my-3">
+    <div class="col-sm-5 mx-auto">
+    <p class="fs-2 p-0 m-0">Find Us on <b class="txt-colororange">Google Map <i class="fa-solid fa-location-dot icon"></i></b></p>
+        <i>One Tap Away from The House of Chaap</i>
+    </div>
+</div>
+<div class="row gmap">
+    <div class="col-sm-10 mx-auto">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3769.033557934996!2d73.07621189999999!3d19.1500083!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7bf325a730f8d%3A0x4e3254b077e15fed!2sThe%20House%20Of%20Chaap!5e0!3m2!1sen!2sin!4v1753452211033!5m2!1sen!2sin" style="width:100%; max-height:500px; min-height:350px;border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+</div>
+{% endblock %}
