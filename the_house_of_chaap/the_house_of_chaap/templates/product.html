@@ -1,111 +1,116 @@
 {% extends 'base.html' %}
 {% load static %}
 
-
 {% block childpage %}
-<!--start heading-->
-<div class="row mb-2 ">
-
-    <div class="col-sm-4 mx-auto text-center">
-        <p class="fs-3 m-0 p-0 ">Our <b class="txt-colororange">Product's <i class="fas fa-box"></i></b></p>
-        <hr/>
-        <i><b>"Wholesome Ingredients. Honest Flavors."</b><br>
-          We believe great food starts with great ingredients. Our menu features a selection of dishes made
-            from farm-fresh produce,
-            locally sourced meats, and aromatic herbs.
-            Each product reflects our love for natural flavors and clean cooking.</i>
-        <hr/>
-    </div>
-</div>
-<!--end heading-->
-
-<div class="row">
-    <div class="col-sm-3">
-        <ul class="list-group">
-            <li class="list-group-item bg-colorgreen text-light">
-                Featured products <i class="fas fa-cart-shopping"></i>
-            </li>
-            {% for x in categorydata %}
-
-            <li class="list-group-item ">
-
-                <img src="../{{x.category_picture}}" class="img-thumbnail" style="height:50px;"/>
-                <a href="/product?pid={{x.id}}" style="text-decoration:none;" class="text-dark"></a>
-                {{x.product_category}}
-
-            </li>
-
-            {% endfor %}
-            <li class="list-group-item ">
-
-                <a href="/product/" style="text-decoration:none;" class="text-dark">All Product</a>
-
-            </li>
-
-        </ul>
-    </div>
-    <div class="col-sm-9">
-        <div class="row">
-            {% for i in productdata %}
-            <div class="col-sm-3">
-                <!--start product-->
-                <div class="card border-0 shadow p-3 mb-5  rounded offers tran">
-
-                    <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-dark"> <i
-                            class="fa-solid fa-indian-rupee-sign"></i> {{i.discount}} <span class="visually-hidden">unread messages</span></span>
-
-
-                    <img src="../{{i.product_image}}" class="card-img-top" alt="...">
-                    <div class="card-body">
-
-                        <h5 class="card-title">{{i.product_name}}</h5>
-                        <p class="card-text p-0 m-0">
-                            <i class="fa-solid fa-indian-rupee-sign"></i>
-                            <span>{{i.price}}</span> | {{i.quantity}}
-                            <!--cart count-->
-                        <form action="/productcart/">
-                            <input type="hidden" name="pid" value="{{i.id}}"/>
-                            <input type="hidden" name="pimage" value="{{i.product_image}}"/>
-                            <input type="hidden" name="pprice" value="{{i.price}}"/>
-                            <input type="hidden" name="pname" value="{{i.product_name}}"/>
-                            <input type="hidden" name="pw" value="{{i.quantity}}"/>
-
-
-                            <div class="input-group">
-                                <b class="input-group-text fs-4 " onclick="cminus{{i.id}}()">-</b>
-                                <input type="text" value="0" name="pquantity" readonly class="form-control text-center "
-                                       id="carttxt{{i.id}}"/>
-                                <b class="input-group-text fs-4" onclick="cplus{{i.id}}()">+</b>
-                            </div>
-                            <!-- end cart count--></p>
-
-
-                            <input type="submit" value="Add" class="btn bg-colororange text-light"/>
-                        </form>
-                    </div>
-                </div>
-
-                <!--end product-->
-            </div>
-            <script>
-                var x{{i.id}}=0
-                function cplus{{i.id}}()
-                {
-                x{{i.id}}++;
-                document.getElementById("carttxt{{i.id}}").value=x{{i.id}}
-                }
-                function cminus{{i.id}}()
-                {
-                if(x{{i.id}}>0)
-                {
-                x{{i.id}}--;
-                document.getElementById("carttxt{{i.id}}").value=x{{i.id}}
-                }
-                }
-
-            </script>
-            {% endfor %}
+<!-- Header Section -->
+<div class="container py-5">
+    <div class="row mb-5">
+        <div class="col-md-8 mx-auto text-center">
+            <h1 class="display-4 mb-3" style="font-family: var(--font-heading);">Our <span style="color: var(--accent-gold);">Culinary Collection</span></h1>
+            <p class="lead text-muted fst-italic">"Wholesome Ingredients. Honest Flavors."</p>
+            <p class="text-muted mx-auto" style="max-width: 600px;">
+                We believe great food starts with great ingredients. Our menu features a selection of dishes made
+                from farm-fresh produce, locally sourced meats, and aromatic herbs. Each product reflects our love for natural flavors and clean cooking.
+            </p>
         </div>
     </div>
 </div>
+
+<div class="container pb-5 mb-5">
+    <div class="row">
+        <!-- Sidebar Categories -->
+        <div class="col-lg-3 mb-5 mb-lg-0">
+            <div class="card border-0 shadow-sm rounded-4 position-sticky top-0" style="z-index: 1;">
+                <div class="card-header bg-white border-bottom-0 pt-4 pb-0 px-4">
+                    <h4 style="font-family: var(--font-heading); color: var(--text-color);">Menu Categories</h4>
+                </div>
+                <div class="card-body p-4">
+                    <ul class="list-unstyled mb-0">
+                        <li class="mb-3">
+                            <a href="/product/" class="text-decoration-none d-flex align-items-center text-dark hover-gold fw-bold">
+                                <i class="fa-solid fa-utensils me-3" style="color: var(--accent-gold);"></i> All Products
+                            </a>
+                        </li>
+                        <hr class="text-muted opacity-25">
+                        {% for x in categorydata %}
+                        <li class="mb-3">
+                            <a href="/product?pid={{x.id}}" class="text-decoration-none d-flex align-items-center text-secondary hover-gold transition-300">
+                                <img src="../{{x.category_picture}}" class="rounded-circle me-3" style="width: 35px; height: 35px; object-fit: cover; border: 2px solid #eee;"/>
+                                <span>{{x.product_category}}</span>
+                            </a>
+                        </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Product Grid -->
+        <div class="col-lg-9">
+            <div class="row g-4">
+                {% for i in productdata %}
+                <div class="col-md-6 col-xl-4">
+                    <!--start product-->
+                    <div class="card product-card h-100">
+                        <div class="card-img-wrapper">
+                            {% if i.discount > 0 %}
+                            <span class="position-absolute top-0 end-0 m-3 badge badge-premium z-3">
+                                Save <i class="fa-solid fa-indian-rupee-sign"></i>{{i.discount}}
+                            </span>
+                            {% endif %}
+                            <img src="../{{i.product_image}}" class="card-img-top" alt="{{i.product_name}}">
+                        </div>
+                        
+                        <div class="card-body d-flex flex-column p-4">
+                            <h5 class="card-title fw-bold mb-1" style="font-family: var(--font-heading);">{{i.product_name}}</h5>
+                            <div class="text-muted small mb-3">{{i.quantity}}</div>
+                            <h4 class="mb-4" style="color: var(--accent-gold);">
+                                <i class="fa-solid fa-indian-rupee-sign fs-5"></i>{{i.price}}
+                            </h4>
+                            
+                            <form action="/productcart/" class="mt-auto">
+                                <input type="hidden" name="pid" value="{{i.id}}"/>
+                                <input type="hidden" name="pimage" value="{{i.product_image}}"/>
+                                <input type="hidden" name="pprice" value="{{i.price}}"/>
+                                <input type="hidden" name="pname" value="{{i.product_name}}"/>
+                                <input type="hidden" name="pw" value="{{i.quantity}}"/>
+
+                                <div class="d-flex align-items-center gap-2 mb-3">
+                                    <div class="qty-input-group flex-grow-1">
+                                        <button type="button" class="qty-btn" onclick="cminus{{i.id}}()">-</button>
+                                        <input type="text" value="1" name="pquantity" readonly class="qty-input w-100" id="carttxt{{i.id}}"/>
+                                        <button type="button" class="qty-btn" onclick="cplus{{i.id}}()">+</button>
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn btn-premium w-100">
+                                    <i class="fa-solid fa-cart-plus me-2"></i> Add to Cart
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                    <!--end product-->
+                </div>
+                <script>
+                    var x{{i.id}} = 1;
+                    function cplus{{i.id}}() {
+                        x{{i.id}}++;
+                        document.getElementById("carttxt{{i.id}}").value = x{{i.id}};
+                    }
+                    function cminus{{i.id}}() {
+                        if(x{{i.id}} > 1) {
+                            x{{i.id}}--;
+                            document.getElementById("carttxt{{i.id}}").value = x{{i.id}};
+                        }
+                    }
+                </script>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .hover-gold { transition: color 0.3s ease; }
+    .hover-gold:hover { color: var(--accent-gold) !important; }
+</style>
 {% endblock %}

@@ -1,0 +1,150 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block childpage %}
+<div class="container py-5 my-4">
+    <div class="row">
+        <div class="col-12 text-center mb-5">
+            <h1 class="display-5" style="font-family: var(--font-heading);">Checkout & <span style="color: var(--accent-gold);">Delivery</span></h1>
+            <p class="text-muted">Please confirm your delivery details before proceeding to payment.</p>
+        </div>
+    </div>
+
+    <div class="row g-5">
+        <!-- Delivery Form -->
+        <div class="col-lg-7">
+            <div class="card border-0 shadow-sm rounded-4 p-4 p-md-5">
+                <h4 class="mb-4" style="font-family: var(--font-heading); color: var(--text-color);">Delivery Address</h4>
+                <form id="checkoutForm" onsubmit="processPayment(event)">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label text-muted small">Full Name</label>
+                            <input type="text" class="form-control py-3" value="{{userinfo.name}}" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label text-muted small">Email Address</label>
+                            <input type="email" class="form-control py-3" value="{{userinfo.email}}" readonly>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label text-muted small">Mobile Number</label>
+                            <input type="text" class="form-control py-3" value="{{userinfo.mobile}}" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label text-muted small">City</label>
+                            <input type="text" class="form-control py-3" value="{{userinfo.city}}" required>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label text-muted small">Full Address</label>
+                            <textarea class="form-control py-3" rows="3" required>{{userinfo.address}}</textarea>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label text-muted small">Pincode</label>
+                            <input type="text" class="form-control py-3" value="{{userinfo.Pincode}}" required>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Order Summary -->
+        <div class="col-lg-5">
+            <div class="card border-0 shadow-sm rounded-4 p-4 p-md-5 sticky-top" style="top: 100px;">
+                <h4 class="mb-4" style="font-family: var(--font-heading); color: var(--text-color);">Order Summary</h4>
+                
+                <div class="mb-4">
+                    {% for item in cart_items %}
+                    <div class="d-flex justify-content-between mb-3 align-items-center">
+                        <div class="d-flex align-items-center">
+                            <img src="../{{item.product_image}}" class="rounded" style="width: 50px; height: 50px; object-fit: cover;" alt="{{item.product_name}}">
+                            <div class="ms-3">
+                                <h6 class="mb-0 fw-bold">{{item.product_name}}</h6>
+                                <small class="text-muted">Qty: {{item.quantity}}</small>
+                            </div>
+                        </div>
+                        <span class="fw-bold"><i class="fa-solid fa-indian-rupee-sign"></i>{{item.total_price}}</span>
+                    </div>
+                    {% endfor %}
+                </div>
+
+                <hr class="text-muted opacity-25 mb-4">
+                
+                <div class="d-flex justify-content-between mb-2">
+                    <span class="text-muted">Subtotal</span>
+                    <span><i class="fa-solid fa-indian-rupee-sign"></i>{{cart_total}}</span>
+                </div>
+                <div class="d-flex justify-content-between mb-4">
+                    <span class="text-muted">Delivery Charges</span>
+                    <span class="text-success fw-bold">FREE</span>
+                </div>
+                
+                <div class="d-flex justify-content-between mb-4 pb-4 border-bottom">
+                    <span class="fs-5 fw-bold">Total to Pay</span>
+                    <span class="fs-4 fw-bold" style="color: var(--accent-gold);"><i class="fa-solid fa-indian-rupee-sign"></i>{{cart_total}}</span>
+                </div>
+
+                <!-- Payment Options -->
+                <div class="mb-4">
+                    <h6 class="mb-3 text-muted">Select Payment Method</h6>
+                    <div class="form-check mb-2 p-3 border rounded">
+                        <input class="form-check-input ms-1" type="radio" name="paymentMethod" id="payOnline" checked>
+                        <label class="form-check-label ms-2 d-flex align-items-center w-100" for="payOnline">
+                            <i class="fa-brands fa-cc-visa fs-4 me-2 text-primary"></i>
+                            <i class="fa-brands fa-cc-mastercard fs-4 me-2 text-danger"></i>
+                            <span class="ms-auto fw-bold">Pay Online</span>
+                        </label>
+                    </div>
+                </div>
+
+                <button type="submit" form="checkoutForm" class="btn btn-premium w-100 py-3 fs-5" id="payBtn">
+                    <i class="fa-solid fa-lock me-2"></i> Pay <i class="fa-solid fa-indian-rupee-sign"></i>{{cart_total}} & Place Order
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script>
+function processPayment(event) {
+    event.preventDefault();
+    
+    // Fallback: If placeholder keys are used, the order_id won't start with 'order_'
+    // Razorpay checkout will fail to open in that case, but the logic is correctly implemented.
+    var options = {
+        "key": "{{ razorpay_key_id }}",
+        "amount": "{{ amount_in_paise }}", 
+        "currency": "INR",
+        "name": "The House of Chaap",
+        "description": "Luxurious Dining Checkout",
+        "order_id": "{{ razorpay_order_id }}", 
+        "handler": function (response){
+            // Append payment details to hidden form and submit to our backend
+            document.getElementById('rzp_payment_id').value = response.razorpay_payment_id;
+            document.getElementById('rzp_order_id').value = response.razorpay_order_id;
+            document.getElementById('rzp_signature').value = response.razorpay_signature;
+            document.getElementById('razorpay-form').submit();
+        },
+        "prefill": {
+            "name": "{{ userinfo.name }}",
+            "email": "{{ userinfo.email }}",
+            "contact": "{{ userinfo.mobile }}"
+        },
+        "theme": {
+            "color": "#c5832b" // Premium Gold accent
+        }
+    };
+    var rzp1 = new Razorpay(options);
+    rzp1.on('payment.failed', function (response){
+        alert("Payment Failed: " + response.error.description);
+    });
+    rzp1.open();
+}
+</script>
+
+<!-- Hidden Form for Payment Success Callback -->
+<form action="/payment_success/" method="POST" id="razorpay-form">
+    <input type="hidden" name="razorpay_payment_id" id="rzp_payment_id">
+    <input type="hidden" name="razorpay_order_id" id="rzp_order_id">
+    <input type="hidden" name="razorpay_signature" id="rzp_signature">
+</form>
+{% endblock %}

@@ -3,247 +3,435 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>THE HOUSE OF CHAAP</title>
-      <link href="{% static 'css/all.css' %}" rel="stylesheet"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The House of Chaap | Premium Dining</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Playfair+Display:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <link href="{% static 'css/all.css' %}" rel="stylesheet"/>
     <link href="{% static 'css/bootstrap.css' %}" rel="stylesheet"/>
 
+    <style>
+        :root {
+            --bg-color: #faf9f6;
+            --text-color: #1a1a1a;
+            --accent-gold: #c5832b;
+            --accent-hover: #b07323;
+            --dark-surface: #121212;
+            --font-heading: 'Playfair Display', serif;
+            --font-body: 'Outfit', sans-serif;
+            --border-radius: 12px;
+            --box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
 
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: var(--font-body);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, h4, h5, h6, .display-1, .display-2, .display-3, .display-4, .navbar-brand {
+            font-family: var(--font-heading);
+            font-weight: 600;
+        }
+
+        a {
+            color: var(--accent-gold);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        a:hover {
+            color: var(--accent-hover);
+        }
+
+        .bg-colorgreen {
+            background: var(--dark-surface) !important;
+        }
+        
+        .bg-colororange {
+            background: var(--accent-gold) !important;
+            border-color: var(--accent-gold) !important;
+        }
+        .bg-colororange:hover {
+            background: var(--accent-hover) !important;
+        }
+
+        .txt-colorgreen, .txt-colororange, .orange {
+            color: var(--accent-gold) !important;
+        }
+
+        /* Top Bar */
+        .top-bar {
+            background: var(--dark-surface);
+            color: #d1d1d1;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+            padding: 8px 0;
+        }
+        .top-bar a {
+            color: #d1d1d1;
+            margin: 0 10px;
+        }
+        .top-bar a:hover, .top-bar .ico:hover {
+            color: var(--accent-gold);
+        }
+        .top-bar .ico {
+            margin-right: 6px;
+        }
+
+        /* Header Middle */
+        .header-middle {
+            padding: 20px 0;
+            background: #fff;
+        }
+        
+        /* Navbar */
+        .nav-wrapper {
+            position: sticky;
+            top: 15px;
+            z-index: 1000;
+            pointer-events: none;
+        }
+        #menu {
+            background: rgba(255, 255, 255, 0.9) !important;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            border-radius: 50px;
+            padding: 8px 25px;
+            pointer-events: auto;
+            margin: 0 auto;
+            display: inline-flex;
+            width: fit-content;
+        }
+        #menu .navbar-nav {
+            align-items: center;
+        }
+        #menu ul li a {
+            color: var(--text-color) !important;
+            font-weight: 500;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            margin: 0 12px;
+            position: relative;
+            padding: 8px 0;
+        }
+        #menu ul li a:hover {
+            color: var(--accent-gold) !important;
+        }
+        #menu ul li a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 50%;
+            background-color: var(--accent-gold);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+        #menu ul li a:hover::after {
+            width: 100%;
+        }
+        #menu ul li .nav-icon {
+            font-size: 1.1rem;
+            margin-right: 5px;
+            color: var(--accent-gold);
+        }
+
+        /* Premium Buttons */
+        .btn-premium {
+            background: var(--accent-gold);
+            color: #fff;
+            border: none;
+            border-radius: 30px;
+            padding: 10px 24px;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(197, 131, 43, 0.3);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+        }
+        .btn-premium:hover {
+            background: var(--accent-hover);
+            color: #fff;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(197, 131, 43, 0.4);
+        }
+        .btn-outline-premium {
+            border: 1px solid var(--accent-gold);
+            color: var(--accent-gold);
+            border-radius: 30px;
+            padding: 8px 20px;
+            transition: all 0.3s;
+            background: transparent;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+        }
+        .btn-outline-premium:hover {
+            background: var(--accent-gold);
+            color: #fff;
+        }
+
+        /* Product Cards */
+        .product-card {
+            background: #fff;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            border: none;
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            overflow: hidden;
+            height: 100%;
+        }
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+        }
+        .product-card img {
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            transition: all 0.5s ease;
+            object-fit: cover;
+            height: 200px;
+            width: 100%;
+        }
+        .product-card:hover img {
+            transform: scale(1.05);
+        }
+        .card-img-wrapper {
+            overflow: hidden;
+            position: relative;
+        }
+        
+        /* Badges */
+        .badge-premium {
+            background: var(--dark-surface) !important;
+            color: var(--accent-gold);
+            border: 1px solid var(--accent-gold);
+            font-family: var(--font-body);
+            font-weight: 500;
+            padding: 8px 12px;
+            border-radius: 20px;
+        }
+
+        /* Footer */
+        .ufooter {
+            background: var(--dark-surface);
+            color: #d1d1d1;
+            padding-top: 70px;
+            padding-bottom: 40px;
+        }
+        .ufooter h5 {
+            color: #fff;
+            margin-bottom: 25px;
+            font-size: 1.2rem;
+            letter-spacing: 1px;
+        }
+        .ufooter ul {
+            list-style: none;
+            padding: 0;
+        }
+        .ufooter ul li {
+            margin-bottom: 12px;
+        }
+        .ufooter a {
+            color: #999;
+            transition: 0.3s;
+            text-decoration: none;
+        }
+        .ufooter a:hover {
+            color: var(--accent-gold);
+            padding-left: 8px;
+        }
+        .bfooter {
+            background: #0a0a0a;
+            color: #666;
+            padding: 25px 0;
+            font-size: 0.9rem;
+        }
+        
+        .social-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.05);
+            color: #fff;
+            margin-right: 12px;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+        .social-icon:hover {
+            background: var(--accent-gold);
+            color: #fff;
+            transform: translateY(-3px);
+        }
+        
+        /* Quantity Input Styling */
+        .qty-input-group {
+            display: flex;
+            align-items: center;
+            border: 1px solid #e0e0e0;
+            border-radius: 30px;
+            overflow: hidden;
+            background: #f9f9f9;
+        }
+        .qty-btn {
+            background: transparent;
+            border: none;
+            padding: 5px 15px;
+            font-size: 1.2rem;
+            color: var(--text-color);
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .qty-btn:hover {
+            color: var(--accent-gold);
+            background: #eee;
+        }
+        .qty-input {
+            width: 40px;
+            text-align: center;
+            border: none;
+            background: transparent;
+            font-weight: 600;
+        }
+        .qty-input:focus {
+            outline: none;
+        }
+    </style>
 </head>
-<style>
-
-
-
-.bg-colorgreen
-{
-background:#212529 !important;
-}
-.bg-colororange
-{
-background:#f7931e !important;
-}
-.txt-colorgreen
-{
-color:#31a650 !important;;
-}
-.txt-colororange
-{
-color:#f7931e !important;;
-}
-.t1 a{
-text-decoration:none;
-color:white;
-
-}
-.t1{
-font-size:12px;
-}
-.ico{
-
-height:20px;
-width:20px;
-text-align:center;
-line-height:20px;
-transition:all .5s;
-border-radius:2px;
-}
-.ico:hover{
-
-color:#f7931e;
-transform:rotate(360deg) ;
-transition:all .5s;
-}
-#menu{
-background:transparent !important;
-}
-#menu ul li a{
-color:white;
-}
-.product:hover{
-transform:scale(1.06);
-color:#f7931e;
-}
-.offers:hover{
-transform:translatey(-10px);
-}
-.tran{
-transition:all .3s;
-}
-.ufooter{
-min-height:300px;
-background:#212529;
-}
-.fico:hover{
-
-color:#f7931e;
-transform:rotate(360deg) ;
-transition:all .5s;
-}
-.bfooter{
-background:#212529;
-margin-top:1px;
-text-align:center;
-}
-.u2 a{
-text-decoration:none;
-color:#bbbbbb;
-}
-.u2 a:hover{
-color:orange;
-}
-.white{
-color:#bbbbbb;
-}
-.bg-colorblack{
-background:#212529;
-}
-.icon:hover{
-transform:rotate(360deg) ;
-color:#f7931e;
-transition:all .6s;
-}
-.brand:hover{
-transform:scale(1.2) ;
-
-transition:all .4s;
-
-}
-.brand{
-transition:all .4s;
-}
-.orange:hover{
-color:#d7e057;
-}
-</style>
 
 
 
 <body>
-<!--container-->
-<div class="container-fluid">
-    <!--row t1-->
-    <div class="row t1  border-bottom border-dark  text-center py-1 text-bg-dark">
-        <div class="col-sm-3 ">
-            <a href="#">FAQs</a> |
-            <a href="#">About Us</a> |
-            <a href="#">Contact & Support</a>
-
-
+    <!-- Top Bar -->
+    <div class="top-bar border-bottom border-dark">
+        <div class="container-fluid px-4">
+            <div class="row py-2 align-items-center">
+                <div class="col-md-5 d-none d-md-block">
+                    <a href="/faqs/">FAQs</a> |
+                    <a href="/about/">About Us</a> |
+                    <a href="/contact/">Contact & Support</a>
+                </div>
+                <div class="col-md-7 text-center text-md-end">
+                    <a href="tel:+918591250224"><i class="fa-solid fa-phone ico"></i>+91 8591250224, +91 9004946702</a>
+                    <span class="mx-2 text-muted">|</span>
+                    <a href="mailto:soyoshermanos@gmail.com"><i class="fa-regular fa-envelope ico"></i>soyoshermanos@gmail.com</a>
+                </div>
+            </div>
         </div>
-        <div class="col-sm-3">
-              <i class="fa-solid fa-phone ico"></i>
-            +91 8591250224, +91 9004946702
-        </div>
-        <div class="col-sm-3">
-        <i class="fa-regular fa-envelope ico"></i>
-        soyoshermanos@gmail.com
-
-
-        </div>
-        <div class="col-sm-3">
-            <i class="fa-brands fa-facebook me-1 ico"></i>
-            <i class="fa-brands fa-twitter me-1 ico"></i>
-            <i class="fa-brands fa-youtube me-1 ico"></i>
-            <i class="fa-brands fa-instagram me-1 ico"></i>
-            <i class="fa-brands fa-linkedin ico"></i>
-
-        </div>
-
-    </div><!--end of row t1-->
-
-    <div class="row t2 text-center py-3 ">
-        <div class="col-sm-3 fs-1">
-<!--            <b class="txt-colororange">The house of Chaap <i class="fa-solid fa-bag-shopping"></i></b>-->
-            <img src="{% static 'images/chaap/logo.jpeg' %}" style="height:130px; width: 200px;" class="img-fluid mt-2"/>
-        </div>
-        <div class="col-sm-5 py-3">
-            {% if request.session.user %}
-            <a href="/history/" class="btn btn-sm bg-colororange text-light">
-                <i class="fas fa-history"></i> Order-history</a>
-
-             <a href="/profile/" class="btn btn-sm bg-colororange text-light">
-                 <i class="fas fa-user-circle"></i> My profile</a>
-            {% else %}
-            <h2 class="text-center">Welcome to The House Of Chaap </h2>
-            {% endif %}
-        </div>
-        <div class="col-sm-4 py-3 ">
-            <a href="/cartitem/" class="btn btn-sm bg-colororange">Order <i class="fa-solid fa-cart-shopping"></i>
-            <i class="badge bg-dark">
-                {% if request.session.user %}
-                {{request.session.cartitems}}
-                {% else %}
-
-                0
-
-                {% endif %}
-            </i>
-            </a>
-
-            {% if request.session.user %}
-             <img src="../{{request.session.userpic}}" height="35px" class="p-1 rounded-circle "/>
-            <b>{{request.session.username}}</b>
-            {% else %}
-            <b><i class="fa-regular fa-user"></i> Guest</b>
-            {% endif %}
-
-
-        </div>
-
-
     </div>
-    <div class="row t3 bg-colorgreen mb-1 sticky-top shadow-lg" style="min-height:40px;">
-    <div class="col-sm-3"></div>
-    <div class="col-sm-7 ">
-        <!--start menu-->
-        <nav class="navbar navbar-expand-lg bg-body-tertiary p-0 " id="menu">
-  <div class="container-fluid ">
 
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-      <span class="navbar-toggler-icon"></span>
-    </button>
-    <div class="collapse navbar-collapse " id="navbarNav">
-      <ul class="navbar-nav ">
-        <li class="nav-item">
-          <a class="nav-link active" aria-current="page" href="/home/"><i class="fa-solid fa-house"></i> Home</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" href="/product/"><i class="fa-solid fa-box"></i> Menu</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" href="/about/"><i class="fa-solid fa-info-circle"></i> About Us</a>
-        </li>
-             <li class="nav-item">
-          <a class="nav-link" href="/contact/"><i class="fas fa-headset"></i> Contact Us</a>
-        </li>
-          <li class="nav-item">
-          <a class="nav-link" href="/faqs/"> <i class="fa-solid fa-question-circle"></i> FAQ's</a>
-        </li>
-          <li class="nav-item">
-          <a class="nav-link" href="#"><i class="fa-solid fa-image"></i> Gallery</a>
-        </li>
-       <li class="nav-item">
-          <a class="nav-link" href="/register/"><i class="fa-solid fa-user-plus"></i> Register</a>
-        </li>
-
-
-          <li class="nav-item">
-              {% if request.session.user %}
-          <a class="nav-link" href="/logout/"><i class="fa-solid fa-power-off"></i> Logout</a>
-
-              {% else %}
-          <a class="nav-link" href="/login/"><i class="fa-solid fa-sign-in-alt"></i> Login</a>
-
-              {% endif %}
-
-        </li>
-      </ul>
+    <!-- Header Middle -->
+    <div class="header-middle">
+        <div class="container-fluid px-4">
+            <div class="row align-items-center">
+                <!-- Logo -->
+                <div class="col-md-3 text-center text-md-start">
+                    <a href="/home/">
+                        <img src="{% static 'images/chaap/logo.jpeg' %}" style="height:100px; width: auto; object-fit: contain;" class="img-fluid" alt="The House of Chaap Logo"/>
+                    </a>
+                </div>
+                
+                <!-- Welcome/Actions -->
+                <div class="col-md-6 text-center py-3">
+                    {% if request.session.user %}
+                    <h5 class="mb-3">Welcome back, <span style="color: var(--accent-gold);">{{request.session.username}}</span></h5>
+                    <div class="d-flex justify-content-center gap-3">
+                        <a href="/history/" class="btn-outline-premium btn-sm">
+                            <i class="fas fa-history me-2"></i> Order History
+                        </a>
+                        <a href="/profile/" class="btn-outline-premium btn-sm">
+                            <i class="fas fa-user-circle me-2"></i> My Profile
+                        </a>
+                    </div>
+                    {% else %}
+                    <h3 class="mb-2" style="font-family: var(--font-heading);">Experience Culinary Excellence</h3>
+                    <p class="text-muted mb-0" style="font-size: 0.9rem;">Welcome to The House Of Chaap</p>
+                    {% endif %}
+                </div>
+                
+                <!-- Cart/User -->
+                <div class="col-md-3 text-center text-md-end py-3 d-flex flex-column align-items-md-end justify-content-center">
+                    <div class="mb-2">
+                        {% if request.session.user %}
+                        <img src="../{{request.session.userpic}}" height="40px" width="40px" class="rounded-circle border border-2 border-warning me-2" style="object-fit: cover;"/>
+                        <span class="fw-bold">{{request.session.username}}</span>
+                        {% else %}
+                        <span class="text-muted fw-bold"><i class="fa-regular fa-user me-2"></i>Guest</span>
+                        {% endif %}
+                    </div>
+                    
+                    <a href="/cartitem/" class="btn-premium mt-2">
+                        <i class="fa-solid fa-cart-shopping me-2"></i> Cart
+                        <span class="badge badge-premium ms-2 rounded-pill">
+                            {% if request.session.user %}
+                                {{request.session.cartitems}}
+                            {% else %}
+                                0
+                            {% endif %}
+                        </span>
+                    </a>
+                </div>
+            </div>
+        </div>
     </div>
-  </div>
-</nav>
-        <!--end menu-->
-    </div>
-    <div class="col-sm-2"></div>
 
+    <!-- Navigation -->
+    <div class="nav-wrapper w-100">
+        <nav class="navbar navbar-expand-lg" id="menu">
+            <div class="container-fluid px-0">
+                <button class="navbar-toggler mx-auto border-0 text-dark" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" style="pointer-events: auto;">
+                    <i class="fa-solid fa-bars fs-3"></i>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav mx-auto">
+                        <li class="nav-item">
+                            <a class="nav-link" href="/home/"><i class="fa-solid fa-house nav-icon"></i> Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/product/"><i class="fa-solid fa-utensils nav-icon"></i> Menu</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/about/"><i class="fa-solid fa-info-circle nav-icon"></i> About</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/contact/"><i class="fas fa-headset nav-icon"></i> Contact</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/faqs/"><i class="fa-solid fa-question-circle nav-icon"></i> FAQ</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#"><i class="fa-solid fa-image nav-icon"></i> Gallery</a>
+                        </li>
+                        {% if not request.session.user %}
+                        <li class="nav-item">
+                            <a class="nav-link" href="/register/"><i class="fa-solid fa-user-plus nav-icon"></i> Register</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/login/"><i class="fa-solid fa-sign-in-alt nav-icon"></i> Login</a>
+                        </li>
+                        {% else %}
+                        <li class="nav-item">
+                            <a class="nav-link" href="/logout/"><i class="fa-solid fa-power-off nav-icon"></i> Logout</a>
+                        </li>
+                        {% endif %}
+                    </ul>
+                </div>
+            </div>
+        </nav>
     </div>
 <div class="row">
     <div class="col-sm-12 childpage" style="min-height:500px;">
@@ -253,178 +441,100 @@ color:#d7e057;
 </div>
 
 
-<div class="row ufooter mt-3">
-    <!--startfooter-->
-<div class="col-sm-2"></div>
-<div class="col-sm-8">
-    <div class="row u1 py-4 border-bottom border-light text-light">
-
-<div class="col-sm-6 ">
-    <b class=" fs-4 ">Never Miss a Bite – Subscribe Now <i class="fa-solid fa-gift brand "></i></b><br/>
-    <span class="white orange">Subscribe to our Newsletter and get 20% off your first meal with us!</span>
-</div>
-            <div class="col-sm-1"></div>
-<div class="col-sm-5 pt-3">
-<div class="input-group   rounded text-center">
-        <input type="text"  placeholder="Please enter your email here....." class="form-control text-center " />
-    <b class="input-group-text text-bg-dark " ><button>Subscribe</button></b>
-  </div>
-
-</div>
-
-
-
-
-    </div>
-    <div class="row u2 text-light">
-<div class="col-sm-3  pt-4">
-    <span class="fs-2"> THE HOUSE OF  <b class="txt-colororange">CHAAP <i class="fa-solid fa-bag-shopping brand "></i></b>      </span>
-    <br/><span class="orange">---------------------------</span><br/>
-    &rarr;<span class="white">&copy; The House of Chaap</span><br/>
-    <img src="{% static 'images/ufooter/paypal.png' %}" style="height:40px;" class="img-fluid mt-2"/>
-
-
-</div>
-<div class="col-sm-3 ps-5  py-4">
-    <!-- footer first column link-->
-   <div class="row ">
-      <div class="col-sm-12">
-        <b class="fs-5">Useful Links</b>
-      </div>
-   </div>
-    <div class="row ">
-        <div class="col-sm-12">
-            <a href="#">About</a>
+<div class="row ufooter mt-5">
+    <div class="container">
+        <!-- Newsletter -->
+        <div class="row align-items-center mb-5 pb-5 border-bottom border-secondary">
+            <div class="col-md-6 mb-4 mb-md-0">
+                <h3 style="font-family: var(--font-heading);">Never Miss a Bite</h3>
+                <p class="mb-0 text-muted">Subscribe to our newsletter for 20% off your first luxury meal.</p>
+            </div>
+            <div class="col-md-6">
+                <div class="input-group">
+                    <input type="email" placeholder="Your elegant email address..." class="form-control bg-transparent text-light border-secondary py-3 px-4" />
+                    <button class="btn btn-premium px-4" type="button">Subscribe</button>
+                </div>
+            </div>
         </div>
-    </div>
-    <div class="row mt-2">
-        <div class="col-sm-12">
-            <a href="#">Blogs</a>
+        
+        <!-- Main Footer Content -->
+        <div class="row">
+            <!-- Brand Info -->
+            <div class="col-lg-4 col-md-6 mb-5">
+                <h2 class="text-white mb-4" style="font-family: var(--font-heading);">
+                    The House of <span style="color: var(--accent-gold);">Chaap</span>
+                </h2>
+                <p class="text-muted pe-4 mb-4">A culinary journey where tradition meets luxury. Experience the finest plant-based dining right at your doorstep.</p>
+                <div class="d-flex mb-4">
+                    <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                </div>
+                <img src="{% static 'images/ufooter/paypal.png' %}" style="height:35px; opacity: 0.7;" class="img-fluid" alt="Payment Methods"/>
+            </div>
+            
+            <!-- Quick Links -->
+            <div class="col-lg-2 col-md-6 mb-5">
+                <h5>Useful Links</h5>
+                <ul>
+                    <li><a href="/about/">About Us</a></li>
+                    <li><a href="/product/">Our Menu</a></li>
+                    <li><a href="#">Latest Blogs</a></li>
+                    <li><a href="/contact/">Contact Support</a></li>
+                    <li><a href="#">Exclusive Offers</a></li>
+                </ul>
+            </div>
+            
+            <!-- Account -->
+            <div class="col-lg-2 col-md-6 mb-5">
+                <h5>My Account</h5>
+                <ul>
+                    <li><a href="/login/">Sign In</a></li>
+                    <li><a href="/cartitem/">View Cart</a></li>
+                    <li><a href="/history/">Track Order</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="/faqs/">FAQs</a></li>
+                </ul>
+            </div>
+            
+            <!-- Contact Info -->
+            <div class="col-lg-4 col-md-6 mb-5">
+                <h5>Contact Us</h5>
+                <ul class="list-unstyled text-muted">
+                    <li class="d-flex mb-3">
+                        <i class="fa-solid fa-location-dot mt-1 me-3" style="color: var(--accent-gold);"></i>
+                        <span>Bunglow No. 25, Meadows Green<br>Casa Rio Road, Dombivli East<br>Thane, Maharashtra</span>
+                    </li>
+                    <li class="d-flex mb-3">
+                        <i class="fa-solid fa-clock mt-1 me-3" style="color: var(--accent-gold);"></i>
+                        <span>Dine-in: 1:00 PM - 11:00 PM<br>Delivery & Party Orders Welcome</span>
+                    </li>
+                    <li class="d-flex mb-3">
+                        <i class="fa-solid fa-phone mt-1 me-3" style="color: var(--accent-gold);"></i>
+                        <span><a href="tel:+918591250224" class="text-muted">+91 8591250224</a></span>
+                    </li>
+                    <li class="d-flex">
+                        <i class="fa-solid fa-envelope mt-1 me-3" style="color: var(--accent-gold);"></i>
+                        <span><a href="mailto:soyoshermanos@gmail.com" class="text-muted">soyoshermanos@gmail.com</a></span>
+                    </li>
+                </ul>
+            </div>
         </div>
-    </div>
-    <div class="row mt-2">
-        <div class="col-sm-12">
-            <a href="#">Contact</a>
-        </div>
-    </div>
-    <div class="row mt-2">
-        <div class="col-sm-12">
-            <a href="#">Offer's</a>
-        </div>
-    </div>
-<!-- <div class="row  mt-2">-->
-<!--        <div class="col-sm-12">-->
-<!--            <a href="#">Affiliate Program's</a>-->
-<!--        </div>-->
-<!--    </div>-->
-    <!--footer one column link-->
-</div>
-<div class="col-sm-3  ps-5  py-4">
-    <!-- footer second column links-->
-       <div class="row ">
-      <div class="col-sm-12 ">
-          <b class="fs-5">My Account</b>
-      </div>
-   </div>
-      <div class="row ">
-        <div class="col-sm-12">
-            <a href="#">Sign In</a>
-        </div>
-    </div>
-    <div class="row mt-2">
-        <div class="col-sm-12">
-            <a href="#">View Cart</a>
-        </div>
-    </div>
-    <div class="row mt-2">
-        <div class="col-sm-12">
-            <a href="#">Track my Order</a>
-        </div>
-    </div>
-
-    <div class="row mt-2">
-        <div class="col-sm-12">
-            <a href="#">Privacy Policy</a>
-        </div>
-    </div>
-      <div class="row mt-2">
-        <div class="col-sm-12">
-            <a href="#">FAQ's</a>
-        </div>
-    </div>
-    <!-- footer second column links end-->
-</div>
-        <!--start address-->
-<div class="col-sm-3  py-4">
-    <div class="row ">
-        <div class="col-sm-12 pb-2">
-            <b class="fs-5 ">Registered Address</b>
-        </div>
-    </div>
-    <div class="row ">
-        <div class="col-sm-12 "><i class="fa-solid fa-house icon"></i>
-            <span class="white ps-2">Bunglow No. 25 <br>
-            Meadows Green, casa Rio Road, Dombivli East Thane Maharashtra.
-                <br><br>
-               <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b><i>Dine in <br> 1pm to till 11pm.<br>
-                For Delivery & Party order<br>
-                    Call us On</i></b>
-            </span>
-        </div>
-    </div>
-<div class="row mt-2">
-    <div class="col-sm-12 ">
-<i class="fa-solid fa-phone icon"></i> <span class="white">+91 8591250224</span>
     </div>
 </div>
 
-    <div class="row mt-2">
-    <div class="col-sm-12 ">
-<i class="fa-solid fa-envelope icon"></i> <span class="white"> soyoshermanos@gmail.com</span>
-    </div>
-</div>
-
-
-
-</div>
-    </div>
-
-
-
-
-    <div class="row u3 p-2">
-
-        <div class="col-sm-3 text-center mx-auto py-1 mb-2 text-light ">
-<i class="fab fa-facebook-f me-2 fico p-1 border border-light rounded"></i>
-<i class="fab fa-twitter me-2 p-1 fico  border border-light rounded"></i>
-<i class="fab fa-instagram me-2  fico p-1 border border-light rounded"></i>
-<i class="fab fa-linkedin-in me-2 fico p-1  border border-light rounded"></i>
-<i class="fab fa-youtube me-2  p-1 fico border border-light rounded"></i>
-        </div>
-
-    </div>
-
-</div>
-<div class="col-sm-2"></div>
-
-
-
-
-
-    <!--end footer-->
-</div>
+<!-- Bottom Footer -->
 <div class="row bfooter py-3">
-   <div class="row">
-       <div class="col-sm-6 text-light">
-<a href="/portfolio/" style="text-decoration: none;">
-    Developed By : <b>Er. VISHAL VERMA</b>
-</a>
-</div>
-
-    <div class="col-sm-6 text-light">
-        &copy Copyright To : The House of Chaap
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-md-6 text-center text-md-start mb-3 mb-md-0">
+                &copy; 2026 The House of Chaap. All rights reserved.
+            </div>
+            <div class="col-md-6 text-center text-md-end">
+                Developed By: <a href="/portfolio/" class="text-light fw-bold" style="text-decoration: none;">Er. VISHAL VERMA</a>
+            </div>
+        </div>
     </div>
-       </div>
 </div>
 
 

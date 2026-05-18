@@ -2,170 +2,204 @@
 {% load static %}
 
 {% block childpage %}
-<style xmlns="http://www.w3.org/1999/html">
-.textcolor:hover
-{
-color:#f7931e!important;
+<style>
+.hero-overlay {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: linear-gradient(to top, rgba(18,18,18,0.9) 0%, rgba(18,18,18,0.2) 100%);
+    z-index: 1;
 }
-.cardzoom{
-transition:all .5s
+.carousel-caption {
+    z-index: 2;
+    bottom: 20%;
 }
-.cardzoom:hover{
-transform:scale(1.03);
-transition:all .5s;
-
+.carousel-caption h5 {
+    font-size: 3.5rem;
+    font-family: var(--font-heading);
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+    margin-bottom: 15px;
+    color: #fff;
 }
-.ic{
-border-radius:50%;
-border:1px solid black;
-padding:15px;
+.carousel-caption p {
+    font-size: 1.2rem;
+    font-weight: 300;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+}
+.category-item {
+    transition: all 0.4s ease;
+}
+.category-item:hover {
+    transform: translateY(-5px);
+}
+.category-img {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid #fff;
+    box-shadow: var(--box-shadow);
+    transition: all 0.4s;
+}
+.category-item:hover .category-img {
+    border-color: var(--accent-gold);
+    transform: scale(1.05);
+}
+.category-title {
+    font-weight: 600;
+    margin-top: 15px;
+    color: var(--text-color);
+}
+.section-title {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+}
+.section-subtitle {
+    color: #666;
+    font-size: 1.1rem;
+    max-width: 600px;
+    margin: 0 auto;
+}
+.service-icon-box {
+    width: 80px; height: 80px;
+    background: #fff;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--box-shadow);
+    margin-bottom: 20px;
+    transition: 0.4s;
+}
+.service-icon-box i {
+    font-size: 2rem;
+    color: var(--accent-gold);
+}
+.service-item:hover .service-icon-box {
+    transform: translateY(-10px);
+    background: var(--accent-gold);
+}
+.service-item:hover .service-icon-box i {
+    color: #fff;
 }
 </style>
-<div class="row slider">
-    <!--start slider-->
+<div class="row">
+    <!-- Hero Slider -->
     <div class="col-sm-12 p-0">
-
-        <div id="carouselExampleCaptions" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="2000" >
-  <div class="carousel-indicators">
-    <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
-    <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="1" aria-label="Slide 2"></button>
-    <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="2" aria-label="Slide 3"></button>
-     </div>
-  <div class="carousel-inner">
-      {% for i in sliderdata %}
-    <div class="carousel-item active">
-      <img src="../{{i.slider_picture}}" style="max-height:500px; max-width:800px;" class="d-block w-100" alt="...">
-      <div class="carousel-caption d-none d-md-block">
-        <h5>{{i.title}}</h5>
-        <p>{{i.description}}</p>
-      </div>
-    </div>
-      {% endfor %}
-  </div>
-  <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide="prev">
-    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-    <span class="visually-hidden">Previous</span>
-  </button>
-  <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide="next">
-    <span class="carousel-control-next-icon" aria-hidden="true"></span>
-    <span class="visually-hidden">Next</span>
-  </button>
-</div>
-
-    </div>
-    <!--end slider-->
-</div>
-
-<!--categories-->
-<!--start heading-->
-<div class="row mb-2 mt-4">
-    <div class="col-sm-1"></div>
-    <div class="col-sm-7 ">
-        <p class="fs-3 m-0 p-0 ">Menu  <b class="txt-colororange">Highlights <i class="fa-solid fa-list-alt"></i></b></p>
-        <i>"A selection of our most popular dishes, thoughtfully curated to give you a taste of what our kitchen does best."</i>
-        <hr/>
-    </div>
-</div>
-
-<!--end heading-->
-
-<div class="row category pt-3">
-<div class="col-sm-1"></div>
-<div class="col-sm-10">
-    <div class="row ">
-            {% for x in cdata %}
-        
-        <div class="col-sm-2 text-center">
-        <p  class="shadow-lg p-3 mb-3 bg-body-tertiary rounded product tran">
-            <img src="../{{x.category_picture}}" style="max-height:150px;" class="img-fluid"/>
-
-            <br/>
-            <a href="/product?pid={{x.id}}" style="text-decoration:none;" class="text-dark">{{ x.product_category}}</a>
-        </p>
-
-
+        <div id="carouselExampleCaptions" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="4000">
+            <div class="carousel-indicators">
+                <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+                <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="1" aria-label="Slide 2"></button>
+                <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="2" aria-label="Slide 3"></button>
+            </div>
+            <div class="carousel-inner">
+                {% for i in sliderdata %}
+                <div class="carousel-item {% if forloop.first %}active{% endif %}">
+                    <img src="../{{i.slider_picture}}" style="height:70vh; object-fit:cover;" class="d-block w-100" alt="{{i.title}}">
+                    <div class="hero-overlay"></div>
+                    <div class="carousel-caption d-none d-md-block">
+                        <h5>{{i.title}}</h5>
+                        <p>{{i.description}}</p>
+                        <a href="/product/" class="btn-premium mt-3">Explore Menu</a>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Previous</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Next</span>
+            </button>
         </div>
-            {% endfor %}
     </div>
 </div>
-<div class="col-sm-1"></div>
-</div>
-    <!--end categories-->
-<div class="row mb-2 mt-4">
-    <div class="col-sm-1"></div>
-    <div class="col-sm-7 ">
-        <p class="fs-3 m-0 p-0 ">Today Deals <b class="txt-colororange">Best Offer's <i class="fa-solid fa-bolt"></i></b></p>
-        <i>Great food, even better prices. Grab today’s best offers now!</i>
-        <hr/>
+
+<!-- Categories -->
+<div class="container py-5 mt-4">
+    <div class="row mb-5 text-center">
+        <div class="col-12">
+            <h2 class="section-title">Menu <span style="color: var(--accent-gold);">Highlights</span></h2>
+            <p class="section-subtitle">A selection of our most popular dishes, thoughtfully curated to give you a taste of what our kitchen does best.</p>
+        </div>
+    </div>
+    <div class="row justify-content-center">
+        {% for x in cdata %}
+        <div class="col-6 col-md-4 col-lg-2 text-center mb-4">
+            <a href="/product?pid={{x.id}}" class="text-decoration-none category-item d-block">
+                <img src="../{{x.category_picture}}" class="category-img mb-3" alt="{{x.product_category}}"/>
+                <h6 class="category-title">{{ x.product_category}}</h6>
+            </a>
+        </div>
+        {% endfor %}
     </div>
 </div>
-<div class="row maxdiscount">
-   <div class="col-sm-1"></div>
-   <div class="col-sm-10 ">
+<!-- Today Deals -->
+<div class="container py-5 bg-white rounded-4 shadow-sm mb-5">
+    <div class="row mb-5 text-center">
+        <div class="col-12">
+            <h2 class="section-title">Today's <span style="color: var(--accent-gold);">Best Offers</span></h2>
+            <p class="section-subtitle">Great food, even better prices. Grab today’s best offers now!</p>
+        </div>
+    </div>
+    
+    <div class="row">
+        {% for i in productdata %}
+        <div class="col-md-6 col-lg-3 mb-4">
+            <div class="card product-card h-100">
+                <div class="card-img-wrapper">
+                    {% if i.discount > 0 %}
+                    <span class="position-absolute top-0 end-0 m-3 badge badge-premium z-3">
+                        Save <i class="fa-solid fa-indian-rupee-sign"></i>{{i.discount}}
+                    </span>
+                    {% endif %}
+                    <img src="../{{i.product_image}}" class="card-img-top" alt="{{i.product_name}}">
+                </div>
+                
+                <div class="card-body d-flex flex-column p-4">
+                    <h5 class="card-title fw-bold mb-1" style="font-family: var(--font-heading);">{{i.product_name}}</h5>
+                    <div class="text-muted small mb-3">{{i.quantity}}</div>
+                    <h4 class="mb-4" style="color: var(--accent-gold);">
+                        <i class="fa-solid fa-indian-rupee-sign fs-5"></i>{{i.price}}
+                    </h4>
+                    
+                    <form action="/cart/" class="mt-auto">
+                        <input type="hidden" name="pid" value="{{i.id}}"/>
+                        <input type="hidden" name="pimage" value="{{i.product_image}}"/>
+                        <input type="hidden" name="pprice" value="{{i.price}}"/>
+                        <input type="hidden" name="pname" value="{{i.product_name}}"/>
+                        <input type="hidden" name="pw" value="{{i.quantity}}"/>
 
-       <div class="row pt-3">
-           {% for i in productdata %}
-           <div class="col-sm-3">
-               <!--start product-->
-               <div class="card border-0 shadow p-3 mb-5  rounded offers tran" >
-
-                   <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-dark"> <i class="fa-solid fa-indian-rupee-sign"></i> {{i.discount}} <span class="visually-hidden">unread messages</span></span>
-
-
-  <img src="../{{i.product_image}}" class="card-img-top" alt="...">
-  <div class="card-body">
-
-    <h5 class="card-title">{{i.product_name}}</h5>
-    <p class="card-text p-0 m-0">
-        <i class="fa-solid fa-indian-rupee-sign"></i>
-        <span>{{i.price}}</span> | {{i.quantity}}
-    <!--cart count-->
-      <form action="/cart/">
-      <input type="hidden" name="pid" value="{{i.id}}"/>
-      <input type="hidden" name="pimage" value="{{i.product_image}}"/>
-      <input type="hidden" name="pprice" value="{{i.price}}"/>
-      <input type="hidden" name="pname" value="{{i.product_name}}"/>
-      <input type="hidden" name="pw" value="{{i.quantity}}"/>
-
-      <div class="input-group">
-          <b class="input-group-text fs-4 " onclick="cminus{{i.id}}()">-</b>
-        <input type="text"  value="0" name="pquantity" readonly class="form-control text-center " id="carttxt{{i.id}}"/>
-          <b class="input-group-text fs-4" onclick="cplus{{i.id}}()">+</b>
-      </div>
-    <!-- end cart count-->
-      </p>
-    <input type="submit" value="Add" class="btn bg-colororange text-light"/>
-  </form>
-  </div>
-</div>
-
-               <!--end product-->
-           </div>
-           <script>
-
-                 var x{{i.id}}=0
-               function cplus{{i.id}}()
-               {
-               x{{i.id}}++;
-               document.getElementById("carttxt{{i.id}}").value=x{{i.id}}
-               }
-               function cminus{{i.id}}()
-               {
-               if(x{{i.id}}>0)
-               {
-               x{{i.id}}--;
-               document.getElementById("carttxt{{i.id}}").value=x{{i.id}}
-               }
-               }
-
-
-
-           </script>
-{% endfor %}
-
-       </div>
-   </div>
-   <div class="col-sm-1"></div>
+                        <div class="d-flex align-items-center gap-2 mb-3">
+                            <div class="qty-input-group flex-grow-1">
+                                <button type="button" class="qty-btn" onclick="cminus{{i.id}}()">-</button>
+                                <input type="text" value="1" name="pquantity" readonly class="qty-input w-100" id="carttxt{{i.id}}"/>
+                                <button type="button" class="qty-btn" onclick="cplus{{i.id}}()">+</button>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-premium w-100">
+                            <i class="fa-solid fa-cart-plus me-2"></i> Add to Cart
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <script>
+            var x{{i.id}} = 1;
+            function cplus{{i.id}}() {
+                x{{i.id}}++;
+                document.getElementById("carttxt{{i.id}}").value = x{{i.id}};
+            }
+            function cminus{{i.id}}() {
+                if(x{{i.id}} > 1) {
+                    x{{i.id}}--;
+                    document.getElementById("carttxt{{i.id}}").value = x{{i.id}};
+                }
+            }
+        </script>
+        {% endfor %}
+    </div>
 </div>
 <div class="row offer">
     <div class="col-sm-10 mx-auto">
@@ -190,44 +224,43 @@ padding:15px;
 
 </div>
 
-<!--our service section start-->
-<!--heading-->
-
-<div class="row mb-2 mt-4">
-    <div class="col-sm-1"></div>
-    <div class="col-sm-7 ">
-        <p class="fs-3 m-0 p-0 ">Our <b class="txt-colororange">Services <i class="fa-solid fa-cogs"></i></b></p><br>
-        <p><b><i class="fa-solid fa-utensils"></i>    Dine-In : </b>  Relax and enjoy a delicious meal in our cozy, family-friendly dining space with exceptional service.</p>
-        <p><b><i class="fa-solid fa-bowl-food"></i> Takeaway :  </b>  Order ahead and pick up your favorite dishes fresh and ready—perfect for meals on the go.</p>
-        <p><b><i class="fa-solid fa-truck"></i>  Home Delivery :</b>  Get your favorite meals delivered hot and fast to your doorstep through our trusted delivery partners.</p>
-        <p><b><i class="fa-solid fa-wheelchair-move"></i> Amenities : </b>  We offer free Wi-Fi, parking, and wheelchair-accessible seating to ensure a comfortable visit for everyone.</p>
-        <p><b><i class="fa-solid fa-lock"></i>  Secure Payments : </b> We offer secure and hassle-free payment options, including card, UPI, and digital wallets—your safety is our priority.</p>
-        <hr/>
+<!-- Our Services -->
+<div class="container py-5 my-5 bg-white rounded-4 shadow-sm">
+    <div class="row mb-5 text-center">
+        <div class="col-12">
+            <h2 class="section-title">The Chaap <span style="color: var(--accent-gold);">Experience</span></h2>
+            <p class="section-subtitle">Excellence in every bite, luxury in every detail.</p>
+        </div>
     </div>
-</div>
-<!--heading end-->
-
-<div class="container">
-    <div class="row  ">
-        <div class="col-sm-3 text-center my-5">
-            <i class="fa-solid fa-truck-fast fs-3 ic "></i>
-            <h2>Free Delivery</h2>
-            <span>On the order above ₹ 399/-</span>
+    
+    <div class="row text-center px-4">
+        <div class="col-md-6 col-lg-3 mb-5 service-item">
+            <div class="service-icon-box mx-auto">
+                <i class="fa-solid fa-utensils"></i>
+            </div>
+            <h4 style="font-family: var(--font-heading);">Luxury Dine-In</h4>
+            <p class="text-muted small">Relax and enjoy a delicious meal in our cozy, elegantly designed dining space.</p>
         </div>
-<div class="col-sm-3 text-center my-5">
-            <i class="fa-solid fa-lock fs-3 ic "></i>
-            <h2>Secure Payments</h2>
-            <span>Safe transactions, guaranteed security.</span>
+        <div class="col-md-6 col-lg-3 mb-5 service-item">
+            <div class="service-icon-box mx-auto">
+                <i class="fa-solid fa-truck-fast"></i>
+            </div>
+            <h4 style="font-family: var(--font-heading);">Express Delivery</h4>
+            <p class="text-muted small">Hot, fresh, and delivered right to your doorstep with our trusted partners.</p>
         </div>
-        <div class="col-sm-3 text-center my-5">
-            <i class="fa-solid fa-undo fs-3 ic "></i>
-            <h2>Easy Returns</h2>
-            <span>Simple process, hassle-free.</span>
+        <div class="col-md-6 col-lg-3 mb-5 service-item">
+            <div class="service-icon-box mx-auto">
+                <i class="fa-solid fa-star"></i>
+            </div>
+            <h4 style="font-family: var(--font-heading);">Premium Quality</h4>
+            <p class="text-muted small">Sourced from the finest ingredients, ensuring wholesome and authentic flavors.</p>
         </div>
-        <div class="col-sm-3 text-center my-5">
-            <i class="fa-solid fa-tags fs-3 ic "></i>
-            <h2>Exclusive Offers</h2>
-            <span> Special offers, just for you.</span>
+        <div class="col-md-6 col-lg-3 mb-5 service-item">
+            <div class="service-icon-box mx-auto">
+                <i class="fa-solid fa-shield-halved"></i>
+            </div>
+            <h4 style="font-family: var(--font-heading);">Secure Payments</h4>
+            <p class="text-muted small">Safe and seamless transactions with multiple trusted payment gateways.</p>
         </div>
     </div>
 </div>

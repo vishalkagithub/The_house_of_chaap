@@ -16,5 +16,7 @@ urlpatterns=[
     path('cartitem/',views.showcartitem),
     path('productcart/',views.cartforproduct),
     path('order/',views.order),
+    path('payment_success/',views.payment_success, name='payment_success'),
     path('portfolio/',views.portfolio),
+
 ]

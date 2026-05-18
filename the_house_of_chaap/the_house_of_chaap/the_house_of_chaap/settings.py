@@ -122,3 +122,8 @@ STATICFILES_DIRS=[STATIC_DIR]
 # https://docs.djangoproject.com/en/5.1/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+# Razorpay Payment Gateway Settings
+# Replace these with your actual test/live keys from Razorpay Dashboard
+RAZORPAY_KEY_ID = 'rzp_test_placeholder_key_id'
+RAZORPAY_KEY_SECRET = 'rzp_test_placeholder_key_secret'
